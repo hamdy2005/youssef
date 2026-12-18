@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFEFC9">
+<title>يوسف</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100svh;
+    display:grid;
+    place-items:center;
+    padding:28px 16px calc(28px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(circle at 18% 12%, #FFF9E2 0%, rgba(255,249,226,0) 55%),
+      radial-gradient(circle at 85% 82%, #CDEBD6 0%, rgba(205,235,214,0) 55%),
+      linear-gradient(160deg,#FFEEC6 0%,#FFD9B7 48%,#CBE9D5 100%);
+    font-family:"Noto Kufi Arabic","Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,Arial,sans-serif;
+    overflow-x:hidden;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .blob{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(0.2px)}
+  .b1{width:46vmin;height:46vmin;left:-14vmin;top:-12vmin;background:rgba(255,255,255,.55)}
+  .b2{width:34vmin;height:34vmin;right:-10vmin;top:22vmin;background:rgba(255,255,255,.35)}
+  .b3{width:52vmin;height:52vmin;right:-18vmin;bottom:-20vmin;background:rgba(255,255,255,.28)}
+  .confetti{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .confetti i{position:absolute;display:block;border-radius:50%;opacity:.65}
+  main{position:relative;z-index:1;display:flex;justify-content:center;width:100%}
+  .monkey{
+    width:min(90vw,460px,68vh);
+    height:auto;
+    display:block;
+    filter:drop-shadow(0 22px 28px rgba(126,76,42,.22));
+    animation:bob 3.8s ease-in-out infinite;
+    will-change:transform;
+  }
+  @keyframes bob{
+    0%,100%{transform:translateY(0) rotate(-.6deg)}
+    50%{transform:translateY(-12px) rotate(.6deg)}
+  }
+  .eyes{transform-box:fill-box;transform-origin:center;animation:blink 5.6s infinite}
+  @keyframes blink{
+    0%,92%,100%{transform:scaleY(1)}
+    95%{transform:scaleY(.08)}
+  }
+  .arm-wave{transform-box:fill-box;transform-origin:bottom center;animation:wave 2.6s ease-in-out infinite}
+  @keyframes wave{
+    0%,100%{transform:rotate(-6deg)}
+    50%{transform:rotate(9deg)}
+  }
+  .name{font-family:"Noto Kufi Arabic","Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,Arial,sans-serif}
+  @media (prefers-reduced-motion:reduce){
+    .monkey,.eyes,.arm-wave{animation:none}
+  }
+</style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="confetti" aria-hidden="true">
+    <i style="left:9%;top:16%;width:12px;height:12px;background:#FFB86B"></i>
+    <i style="left:22%;top:78%;width:9px;height:9px;background:#7FD1C1"></i>
+    <i style="left:80%;top:12%;width:10px;height:10px;background:#F58C6E"></i>
+    <i style="left:88%;top:64%;width:13px;height:13px;background:#FFD46B"></i>
+    <i style="left:14%;top:45%;width:7px;height:7px;background:#8FCB9B"></i>
+    <i style="left:70%;top:88%;width:8px;height:8px;background:#FFB86B"></i>
+    <i style="left:48%;top:7%;width:6px;height:6px;background:#F58C6E"></i>
+  </div>
+
+  <main>
+    <svg class="monkey" viewBox="0 0 420 560" role="img" aria-label="قرد مبتسم يرتدي قميصاً مكتوباً عليه اسم يوسف">
+      <defs>
+        <linearGradient id="shirtG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#42C2B4"/>
+          <stop offset="1" stop-color="#1F958A"/>
+        </linearGradient>
+        <radialGradient id="furG" cx="36%" cy="26%" r="82%">
+          <stop offset="0" stop-color="#AC7343"/>
+          <stop offset="1" stop-color="#7C4A28"/>
+        </radialGradient>
+        <linearGradient id="faceG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFE9D0"/>
+          <stop offset="1" stop-color="#F5CBA2"/>
+        </linearGradient>
+        <linearGradient id="muzzleG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFF3E2"/>
+          <stop offset="1" stop-color="#FADFC0"/>
+        </linearGradient>
+      </defs>
+
+      <!-- ground shadow -->
+      <ellipse cx="210" cy="524" rx="132" ry="18" fill="#B57B4A" opacity=".18"/>
+
+      <!-- tail -->
+      <path d="M170,472 C120,486 92,458 98,430 C103,408 128,406 132,428"
+            fill="none" stroke="#8B5733" stroke-width="17" stroke-linecap="round"/>
+
+      <!-- legs + feet -->
+      <rect x="160" y="400" width="48" height="104" rx="24" fill="#6E4326"/>
+      <rect x="212" y="400" width="48" height="104" rx="24" fill="#744728"/>
+      <ellipse cx="182" cy="500" rx="35" ry="18" fill="#5A351D"/>
+      <ellipse cx="238" cy="500" rx="35" ry="18" fill="#5E3820"/>
+
+      <!-- arms (behind the shirt, hands drawn later) -->
+      <path d="M150,300 C126,330 112,352 108,368" fill="none" stroke="#8B5733" stroke-width="30" stroke-linecap="round"/>
+      <path d="M286,302 C314,290 330,266 334,244" fill="none" stroke="#8B5733" stroke-width="30" stroke-linecap="round"/>
+
+      <!-- t-shirt -->
+      <path d="M210,246 C174,246 152,253 142,264 L104,298 Q96,311 107,321 L128,338 Q139,345 147,333 L152,320 L138,430 Q210,456 282,430 L268,320 L273,333 Q281,345 292,338 L313,321 Q324,311 316,298 L278,264 C268,253 246,246 210,246 Z"
+            fill="url(#shirtG)"/>
+      <path d="M150,340 Q210,362 270,340 L282,430 Q210,456 138,430 Z" fill="#ffffff" opacity=".07"/>
+      <path d="M186,249 Q210,272 234,249" fill="none" stroke="#17786F" stroke-width="7" stroke-linecap="round"/>
+
+      <!-- hands -->
+      <circle cx="106" cy="374" r="21" fill="#8B5733"/>
+      <ellipse cx="104" cy="376" rx="12" ry="10" fill="#A16A3E"/>
+      <path d="M96,384 Q102,392 110,390" fill="none" stroke="#6B3F22" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      <g class="arm-wave">
+        <circle cx="336" cy="236" r="22" fill="#8B5733"/>
+        <ellipse cx="338" cy="236" rx="12" ry="10" fill="#A16A3E"/>
+        <path d="M318,222 C326,194 356,178 378,190 C364,210 340,228 318,222 Z" fill="#FFD34D" stroke="#E7AE22" stroke-width="3" stroke-linejoin="round"/>
+      </g>
+
+      <!-- the name -->
+      <text class="name" x="210" y="380" text-anchor="middle" direction="rtl"
+            font-size="48" font-weight="700" fill="#FFF8E7">يوسف</text>
+
+      <!-- head -->
+      <circle cx="110" cy="170" r="35" fill="#8B5733"/>
+      <circle cx="110" cy="170" r="20" fill="#E7B68E"/>
+      <circle cx="310" cy="170" r="35" fill="#8B5733"/>
+      <circle cx="310" cy="170" r="20" fill="#E7B68E"/>
+      <circle cx="210" cy="170" r="95" fill="url(#furG)"/>
+
+      <!-- hair tuft -->
+      <path d="M196,80 C190,58 210,50 212,74 C216,52 236,58 228,82 Z" fill="#7C4A28"/>
+
+      <!-- face -->
+      <ellipse cx="210" cy="186" rx="79" ry="69" fill="url(#faceG)"/>
+      <ellipse cx="210" cy="226" rx="53" ry="41" fill="url(#muzzleG)"/>
+
+      <!-- brows -->
+      <path d="M163,143 Q183,131 203,143" fill="none" stroke="#6B3F22" stroke-width="8" stroke-linecap="round"/>
+      <path d="M217,143 Q237,131 257,143" fill="none" stroke="#6B3F22" stroke-width="8" stroke-linecap="round"/>
+
+      <!-- eyes -->
+      <g class="eyes">
+        <ellipse cx="183" cy="176" rx="13.5" ry="15.5" fill="#2C1A11"/>
+        <ellipse cx="237" cy="176" rx="13.5" ry="15.5" fill="#2C1A11"/>
+        <circle cx="188" cy="170" r="5" fill="#FFFFFF"/>
+        <circle cx="242" cy="170" r="5" fill="#FFFFFF"/>
+      </g>
+
+      <!-- cheeks -->
+      <circle cx="154" cy="210" r="16" fill="#FFA98C" opacity=".45"/>
+      <circle cx="266" cy="210" r="16" fill="#FFA98C" opacity=".45"/>
+
+      <!-- nose + smile -->
+      <ellipse cx="198" cy="213" rx="6.5" ry="5" fill="#8A5530"/>
+      <ellipse cx="222" cy="213" rx="6.5" ry="5" fill="#8A5530"/>
+      <path d="M180,240 Q210,272 240,240" fill="none" stroke="#8A5530" stroke-width="8" stroke-linecap="round"/>
+    </svg>
+  </main>
+</body>
+</html>
